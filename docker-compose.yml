@@ -1,0 +1,36 @@
+services:
+  redis:
+    image: redis:8              # Redis 8 trae JSON + Query Engine (los necesita RedisSaver)
+    command: ["redis-server", "--appendonly", "yes"]   # persiste en disco
+    ports: ["6379:6379"]
+    volumes: [redis-data:/data]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      retries: 10
+
+  phoenix:
+    image: arizephoenix/phoenix:latest
+    ports:
+      - "6006:6006"             # UI + colector OTLP/HTTP (/v1/traces)
+    environment:
+      PHOENIX_WORKING_DIR: /mnt/data
+      # Las imágenes recientes traen login activado: sin esto Phoenix rechaza las trazas (401).
+      # Es un entorno local de desarrollo; en producción, activar auth y usar PHOENIX_API_KEY.
+      PHOENIX_ENABLE_AUTH: "false"
+    volumes: [phoenix-data:/mnt/data]
+
+  api:
+    build: .
+    env_file: .env
+    environment:
+      REDIS_URL: redis://redis:6379/0
+      PHOENIX_COLLECTOR_ENDPOINT: http://phoenix:6006/v1/traces
+    ports: ["8000:8000"]
+    depends_on:
+      redis: {condition: service_healthy}
+      phoenix: {condition: service_started}
+
+volumes:
+  redis-data:
+  phoenix-data:

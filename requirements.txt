@@ -1,0 +1,24 @@
+# API
+fastapi>=0.115
+uvicorn[standard]>=0.30
+httpx>=0.27
+pydantic>=2
+python-dotenv
+
+# Orquestador (Módulo 6) + persistencia
+langgraph>=1.0,<2.0
+langchain-core>=1.0
+langgraph-checkpoint-redis>=0.1
+redis>=5.2
+langchain-google-genai>=2.0   # LLM_PROVIDER=google (Gemini)
+langchain-anthropic>=1.0      # LLM_PROVIDER=anthropic (opcional)
+
+# Observabilidad (Phoenix vía OpenInference; LangSmith viene con langchain-core)
+arize-phoenix-otel>=0.10
+openinference-instrumentation-langchain>=0.1
+arize-phoenix-client>=1.0     # scripts/dashboard_report.py
+pandas                        # scripts/dashboard_report.py
+
+# Tests
+pytest
+pytest-asyncio

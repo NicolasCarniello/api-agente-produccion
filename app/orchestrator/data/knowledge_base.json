@@ -1,0 +1,51 @@
+[
+  {
+    "id": "ventas-2024",
+    "title": "Reporte de ventas 2024 - Bodega Cerro Alto (datos ficticios)",
+    "source": "kb://reportes/ventas-2024",
+    "tags": ["ventas", "2024", "malbec", "cabernet", "torrontes"],
+    "content": "Ventas anuales 2024 de Bodega Cerro Alto expresadas en cajas de 6 botellas. Malbec Reserva: 12400 cajas. Cabernet Sauvignon Clásico: 8300 cajas. Torrontés Joven: 5100 cajas. Precio promedio por caja en 2024: Malbec Reserva 54 USD, Cabernet Sauvignon Clásico 41 USD, Torrontés Joven 33 USD."
+  },
+  {
+    "id": "ventas-2025",
+    "title": "Reporte de ventas 2025 - Bodega Cerro Alto (datos ficticios)",
+    "source": "kb://reportes/ventas-2025",
+    "tags": ["ventas", "2025", "malbec", "cabernet", "torrontes"],
+    "content": "Ventas anuales 2025 de Bodega Cerro Alto expresadas en cajas de 6 botellas. Malbec Reserva: 14880 cajas. Cabernet Sauvignon Clásico: 7900 cajas. Torrontés Joven: 6350 cajas. Precio promedio por caja en 2025: Malbec Reserva 58 USD, Cabernet Sauvignon Clásico 40 USD, Torrontés Joven 35 USD."
+  },
+  {
+    "id": "resenas-malbec",
+    "title": "Reseñas de clientes - Malbec Reserva",
+    "source": "kb://resenas/malbec-reserva",
+    "tags": ["reseñas", "clientes", "malbec", "opiniones"],
+    "content": "Reseña 1: Excelente Malbec, muy equilibrado y con gran cuerpo, lo recomiendo. Reseña 2: Me encantó el aroma a frutos rojos, muy buena relación precio calidad. Reseña 3: Buen vino pero llegó tarde el envío y la caja estaba dañada. Reseña 4: Increíble, el mejor Malbec que probé este año. Reseña 5: Rico, aunque un poco caro para consumo diario."
+  },
+  {
+    "id": "resenas-cabernet",
+    "title": "Reseñas de clientes - Cabernet Sauvignon Clásico",
+    "source": "kb://resenas/cabernet-clasico",
+    "tags": ["reseñas", "clientes", "cabernet", "opiniones"],
+    "content": "Reseña 1: Correcto, nada especial. Reseña 2: Muy astringente, no me gustó, esperaba más. Reseña 3: Buen vino para acompañar carnes, recomendable. Reseña 4: Decepcionante, la añada anterior era mejor. Reseña 5: Aceptable por el precio pero le falta cuerpo."
+  },
+  {
+    "id": "resenas-torrontes",
+    "title": "Reseñas de clientes - Torrontés Joven",
+    "source": "kb://resenas/torrontes-joven",
+    "tags": ["reseñas", "clientes", "torrontes", "opiniones"],
+    "content": "Reseña 1: Fresco y aromático, ideal para el verano, me encantó. Reseña 2: Muy rico con comida asiática, excelente. Reseña 3: Demasiado dulce para mi gusto. Reseña 4: Buena sorpresa, gran relación precio calidad."
+  },
+  {
+    "id": "mercado-mendoza",
+    "title": "Contexto de mercado - Vinos de Mendoza 2025 (datos ficticios)",
+    "source": "kb://mercado/mendoza-2025",
+    "tags": ["mercado", "tendencias", "mendoza", "exportación"],
+    "content": "En 2025 el consumo de vinos blancos jóvenes creció en el segmento de 25 a 35 años. El Malbec sigue siendo la cepa insignia para exportación. Los tintos de gama media sin diferenciación perdieron participación frente a etiquetas premium. Los costos logísticos aumentaron y los reclamos por envíos dañados son una de las principales quejas en canales online."
+  },
+  {
+    "id": "costos-logistica",
+    "title": "Costos logísticos Bodega Cerro Alto (datos ficticios)",
+    "source": "kb://operaciones/logistica",
+    "tags": ["logística", "envíos", "costos", "operaciones"],
+    "content": "El costo promedio de envío por caja pasó de 4.2 USD en 2024 a 5.1 USD en 2025. La tasa de reclamos por cajas dañadas fue de 2.8 por ciento de los envíos en 2025. Se evalúa cambiar el embalaje a separadores de cartón reforzado con un costo extra de 0.6 USD por caja."
+  }
+]

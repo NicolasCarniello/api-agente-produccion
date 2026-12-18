@@ -1,0 +1,46 @@
+$ docker compose exec api python scripts/load_test.py --base-url http://localhost:8000 --auto-approve
+Lanzando 5 peticiones concurrentes contra http://localhost:8000 ...
+  health: {'status': 'ok', 'redis': True, 'observability': 'phoenix', 'llm_provider': 'google', 'workers_alive': 5, 'checkpointer': 'redis'}
+  job 3 97c1f20d → DONE               75.3s  (POST respondió en 9 ms)
+  job 5 096010fa → DONE              101.4s  (POST respondió en 20 ms)
+  job 1 93243258 → DONE              138.6s  (POST respondió en 11 ms)
+  job 4 56d85a6b → DONE              139.6s  (POST respondió en 19 ms)
+  job 2 2d1fc4a8 → DONE              149.6s  (POST respondió en 10 ms)
+
+Resumen (lado cliente):
+  n: 5
+  wall_time_s: 149.64
+  status_counts: {'DONE': 5}
+  post_ms_max: 20.3
+  latency_p50_s: 138.55
+  latency_p95_s: 149.58
+  latency_max_s: 149.58
+  llm_provider: google
+  observability: phoenix
+
+Guardado en load_test_results/20261218-150647.json.
+
+$ docker compose exec -e PHOENIX_BASE_URL=http://phoenix:6006 api python scripts/dashboard_report.py --last 5
+
+=== Proyecto orquestador-multiagente · 5 trazas analizadas ===
+Latencia por traza (calculada de los spans): p50=137.60s  p95=148.65s  max=148.65s
+Phoenix (todo el proyecto, 5 trazas): p50=137.60s  p95=146.79s  costo total=USD 0.027920200000000003
+Costo por ejecución (promedio): USD 0.005584
+
+Por nodo del grafo:
+               ejecuciones  latencia_total_s  latencia_media_s  llamadas_llm  tokens_in  tokens_out  tokens_total  %_latencia  %_tokens
+name
+supervisor              20           238.446            11.922          15.0     4515.0      1198.0        5713.0        39.7      13.7
+analyst                  5           156.099            31.220          10.0    10772.0      2495.0       13267.0        26.0      31.8
+validator                5            91.001            18.200           5.0     4873.0       335.0        5208.0        15.1      12.5
+researcher               5            82.879            16.576          12.0     9754.0      1587.0       11341.0        13.8      27.2
+synthesizer              5            32.745             6.549           5.0     4770.0      1391.0        6161.0         5.4      14.8
+risk_assessor            5             0.004             0.001           0.0        0.0         0.0           0.0         0.0       0.0
+deliver                  5             0.001             0.000           0.0        0.0         0.0           0.0         0.0       0.0
+
+→ La latencia se concentra en: supervisor (39.7%)
+→ El nodo que más tokens consume: analyst (31.8%)
+
+$ docker compose exec -e LLM_PROVIDER=mock -e OBSERVABILITY=none -e TEST_REDIS_URL=redis://redis:6379/0 api python -m pytest -q
+........                                                                 [100%]
+8 passed in 11.00s
